@@ -1,5 +1,5 @@
 /* ======================================================================================================================= */
-/*                                                                General Styles                                          */
+/*                                                    General Styles                                                    */
 /* ======================================================================================================================= */
 
 * {
@@ -9,487 +9,135 @@
 }
 
 body {
-  margin: 0;
-  font-family:  sans-serif;
-  background-color: #f4f7fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
   color: #333;
 }
-
+h1{
+  color: white;
+}
 /* ======================================================================================================================= */
-/*                                                                Main Container                                          */
+/*                                                    App Layout Grid                                                    */
 /* ======================================================================================================================= */
 
 .main-container {
-  max-width: 1200px;
-  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
   padding: 20px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* Map full width at bottom */
+.map-container {
+  grid-column: 1 / -1;
+  height: 500px;
+  border-radius: 0;
+  border: 2px solid #ccc; /* border for map */
+}
 
 /* ======================================================================================================================= */
-/*                                                                Vendor Management                                          */
+/*                                                    Component Styles                                                   */
 /* ======================================================================================================================= */
 
-.vendor-management-container {
-  border: 1px solid #ddd;
+
+.vendor-management-container,
+.shipment-tracking-container,
+.cost-analysis-container,
+.optimization-container {
+  padding: 20px;
   border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 20px;
-  background-color: #fafafa;
+  border: 2px solid #ccc;
+  background: linear-gradient(135deg, #1e3c72, #2a5298); /* match body background */
+  color: white; /* text color for better contrast */
 }
 
-.vendor-management-container h3 {
+h3 {
   margin-bottom: 16px;
-  color: #007bff;
-  font-size: 1.5em;
+  font-size: 1.4em;
 }
 
-.vendor-input {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 16px;
-}
-
-.vendor-input input {
-  flex: 1;
-  padding: 8px;
+input {
+  width: 100%;
+  padding: 10px;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 1em;
-  transition: border-color 0.3s;
-  outline: none;
+  margin-bottom: 10px;
 }
 
-.vendor-input input:focus {
-  border-color: #007bff;
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1em;
 }
 
 .vendor-input button {
-  padding: 8px 16px;
-  background-color: #007bff;
+  background: #007bff;
   color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 1em;
-  transition: background-color 0.3s;
-}
-
-.vendor-input button:hover {
-  background-color: #0056b3;
-}
-
-.vendor-list {
-  padding-left: 0;
-  margin-left: 30px;
-}
-
-.vendor-list li {
-  margin-bottom: 8px;
-  font-size: 1.1em;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-}
-
-.vendor-list button {
-  padding: 4px 8px;
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.9em;
-  transition: background-color 0.3s;
-}
-
-.vendor-list button:hover {
-  background-color: #a71d2a;
-}
-
-
-/* ======================================================================================================================= */
-/*                                                                Shipment Tracking                                          */
-/* ======================================================================================================================= */
-
-.shipment-tracking-container {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-  background-color: #fafafa;
-}
-
-.shipment-tracking-container h3 {
-  margin-bottom: 16px;
-  color: #28a745;
-  font-size: 1.5em;
-}
-
-.shipment-input {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 16px;
-}
-
-.shipment-input input {
-  flex: 1;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 1em;
-  transition: border-color 0.3s;
-  outline: none;
-}
-
-.shipment-input input:focus {
-  border-color: #28a745;
 }
 
 .shipment-input button {
-  padding: 8px 16px;
-  background-color: #28a745;
+  background: #28a745;
   color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 1em;
-  transition: background-color 0.3s;
-}
-
-.shipment-input button:hover {
-  background-color: #1e7e34;
-}
-
-.shipment-list {
-  padding-left: 0;
-  margin-left: 30px;
-}
-
-.shipment-list li {
-  margin-bottom: 8px;
-  font-size: 1.1em;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.shipment-list button {
-  padding: 4px 8px;
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.9em;
-  transition: background-color 0.3s;
-}
-
-.shipment-list button:hover {
-  background-color: #a71d2a;
-}
-
-/* ======================================================================================================================= */
-/*                                                                Cost Analysis                                          */
-/* ======================================================================================================================= */
-
-.cost-analysis-container {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-  margin-top: 20px;
-  background-color: #fafafa;
-}
-
-.cost-analysis-container h3 {
-  margin-bottom: 16px;
-  color: #17a2b8;
-  font-size: 1.5em;
-}
-
-.cost-inputs {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 16px;
-}
-
-.cost-inputs input {
-  flex: 1;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 1em;
-  transition: border-color 0.3s;
-  outline: none;
-}
-
-.cost-inputs input::-webkit-inner-spin-button,::-webkit-outer-spin-button{
-  display: none;
-}
-
-.cost-inputs input:focus {
-  border-color: #17a2b8;
 }
 
 .cost-inputs button {
-  padding: 8px 16px;
-  background-color: #17a2b8;
+  background: #17a2b8;
   color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 1em;
-  transition: background-color 0.3s;
 }
 
-.cost-inputs button:hover {
-  background-color: #117a8b;
+button:hover {
+  opacity: 0.9;
 }
 
-.cost-list {
-  padding-left: 0;
-  margin-left: 30px;
-}
-
+/* Lists */
+.vendor-list li,
+.shipment-list li,
 .cost-list li {
-  margin-bottom: 8px;
-  font-size: 1.1em;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
-  font-size: 1rem;
-}
-
-.cost-list button {
-  padding: 4px 8px;
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.9em;
-  transition: background-color 0.3s;
-}
-
-.cost-list button:hover {
-  background-color: #a71d2a;
-}
-
-.cost-analysis-container .total-cost {
-  margin-top: 16px;
-  font-size: 1.2em;
-  font-weight: bold;
-  text-align: right;
-  color: #333;
-  background-color: #e9ecef;
-  padding: 8px;
-  border-radius: 4px;
-
-}
-
-
-/* ======================================================================================================================= */
-/*                                                                Optimization                                          */
-/* ======================================================================================================================= */
-
-.optimization-container {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-  margin-top: 20px;
-  background-color: #fafafa;
-}
-
-.optimization-container h3 {
-  margin-bottom: 16px;
-  color: #ffc107;
-  font-size: 1.5em;
-}
-
-.optimization-container p {
-  font-size: 1.1em;
-  margin-bottom: 8px;
-}
-
-
-
-/* ======================================================================================================================= */
-/*                                                                Live Tracking                                          */
-/* ======================================================================================================================= */
-
-.map-container{
-   border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-  margin-top: 20px;
-  background-color: #fafafa;
-}
-
-
-.map-container h3 {
-  margin-bottom: 16px;
-  color: #17a2b8;
-  font-size: 1.5em;
-}
-
-.map-input {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 16px;
-}
-
-.map-input input {
-  flex: 1;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  margin-bottom: 10px;
   font-size: 1em;
-  transition: border-color 0.3s;
-  outline: none;
+  border-bottom: 1px solid #eee; /* subtle border between items */
+  padding: 6px 0;
 }
-
-.map-input input:focus {
-  border-color: #17a2b8;
-}
-
-.map-input button {
-  padding: 8px 16px;
-  background-color: #17a2b8;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 1em;
-  transition: background-color 0.3s;
-}
-
-.map-input button:hover {
-  background-color: #117a8b;
-}
-
-
 
 /* ======================================================================================================================= */
-/*                                                    Responsive Styles (Mobile)                                          */
+/*                                                    Map Styling                                                         */
 /* ======================================================================================================================= */
 
-@media (max-width: 768px) {
-  /* General containers */
-  .vendor-management-container,
-  .shipment-tracking-container,
-  .cost-analysis-container,
-  .optimization-container,
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ======================================================================================================================= */
+/*                                                    Responsive Design                                                   */
+/* ======================================================================================================================= */
+
+@media (max-width: 1024px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+
   .map-container {
-    padding: 12px;
-    margin: 10px 0;
-  }
-
-  /* Headings smaller */
-  .vendor-management-container h3,
-  .shipment-tracking-container h3,
-  .cost-analysis-container h3,
-  .optimization-container h3,
-  .map-container h3 {
-    font-size: 1.2em;
-    text-align: center;
-  }
-
-  /* Inputs and buttons stack vertically */
-  .vendor-input,
-  .shipment-input,
-  .cost-inputs,
-  .map-input {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .vendor-input input,
-  .shipment-input input,
-  .cost-inputs input,
-  .map-input input {
-    width: 100%;
-    font-size: 0.95em;
-  }
-
-  .vendor-input button,
-  .shipment-input button,
-  .cost-inputs button,
-  .map-input button {
-    width: 100%;
-    font-size: 1em;
-  }
-
-  /* Lists */
-  .vendor-list li,
-  .shipment-list li,
-  .cost-list li {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  /* Total cost box adjusts */
-  .cost-analysis-container .total-cost {
-    text-align: center;
-    font-size: 1em;
-  }
-
-  /* Map should fit screen */
-  .map-container {
-    padding: 8px;
-  }
-
-  .map-container .leaflet-container {
-    width: 100% !important;
-    height: 300px !important; /* adjust height for mobile */
+    height: 400px;
   }
 }
 
-/* Even smaller (phones <480px) */
 @media (max-width: 480px) {
-  .vendor-management-container h3,
-  .shipment-tracking-container h3,
-  .cost-analysis-container h3,
-  .optimization-container h3,
-  .map-container h3 {
-    font-size: 1em;
+  h3 {
+    font-size: 1.2em;
   }
 
-  .vendor-input input,
-  .shipment-input input,
-  .cost-inputs input,
-  .map-input input {
+  input {
     font-size: 0.9em;
-    padding: 6px;
   }
 
-  .vendor-input button,
-  .shipment-input button,
-  .cost-inputs button,
-  .map-input button {
+  button {
     font-size: 0.9em;
-    padding: 6px;
-  }
-
-  .map-container .leaflet-container {
-    height: 250px !important;
   }
 }
-
-
-
-
-

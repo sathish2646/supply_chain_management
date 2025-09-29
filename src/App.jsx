@@ -19,13 +19,17 @@ export default function App() {
     setShipments([...shipments, shipment]);
   };
 
-   const updateStatus = (index, status) => {
-    setShipments(shipments.map((s, i) => i === index ? {...s, status } : s));
-  };
+  const UpdateStatus = (id, newStatus) => {
+  setShipments(
+    shipments.map((s) =>
+      s.id === id ? { ...s, status: newStatus } : s
+    )
+  );
+};
 
-  const removeShipment = (index) => {
-    setShipments(shipments.filter((_, i) => i !== index));
-  };
+const RemoveShipment = (id) => {
+  setShipments(shipments.filter((s) => s.id !== id));
+};
 
   const addCost = (c) => setCosts((s) => [...s, c]);
 
@@ -56,6 +60,7 @@ export default function App() {
   }, []);
 
   return (
+    <>
     <div >
         <h1> Supply Chain Optimizer</h1>
       <div className="main-container">
@@ -63,13 +68,15 @@ export default function App() {
         <ShipmentTracking
           shipments={shipments}
           onAddShipment={addShipment}
-          onUpdateStatus={updateStatus}
-          onRemoveShipment={removeShipment}
+          onUpdateStatus={UpdateStatus}
+          onRemoveShipment={RemoveShipment}
         />
         <CostAnalysis costs={costs} onAddCost={addCost} onRemoveCost={removeCost} />
         <Optimization vendors={vendors} shipments={shipments} costs={costs} />
-        <LiveDeliveryTracking onSetShipmentPosition={setShipmentPosition} />
+        
       </div>
+      <LiveDeliveryTracking onSetShipmentPosition={setShipmentPosition} />
     </div>
+    </>
   );
 }

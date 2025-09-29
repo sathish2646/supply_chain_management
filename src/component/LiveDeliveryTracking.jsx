@@ -26,7 +26,6 @@ const destIcon = new L.DivIcon({
   iconSize: [20, 20],
 });
 
-// Pulsing marker CSS
 const pulseStyle = `
 .pulse {
   width: 20px;
@@ -53,7 +52,13 @@ const pulseStyle = `
 }
 `;
 
-// Component to allow clicking map → set new delivery destination
+function formatETA(minutes) {
+  const hrs = Math.floor(minutes / 60);
+  const mins = Math.round(minutes % 60);
+  if (hrs > 0) return `${hrs}h ${mins}m`;
+  return `${mins}m`;
+}
+
 function LocationSetter({ addOrder }) {
   useMapEvents({
     click(e) {
@@ -67,10 +72,10 @@ export default function MultiDeliveryTracker() {
   const [deliveries, setDeliveries] = useState([]);
   const [address, setAddress] = useState("");
 
-  // Default Chennai driver position
-  const defaultDriverPos = [13.0827, 80.2707]; // Chennai center
+  const defaultDriverPos = [13.0827, 80.2707]; // Chennai
 
-  // Add delivery by lat/lng
+  const TRUCK_SPEED_KMH = 50; // average truck speed
+
   const addOrder = async (orderPos) => {
     if (!orderPos) return;
 
@@ -79,12 +84,15 @@ export default function MultiDeliveryTracker() {
 
       const url = `https://router.project-osrm.org/route/v1/driving/${driverPos[1]},${driverPos[0]};${orderPos[1]},${orderPos[0]}?overview=full&geometries=geojson`;
       const res = await axios.get(url);
+
       const coords = res.data.routes[0].geometry.coordinates.map((c) => [
         c[1],
         c[0],
       ]);
-      const distKm = (res.data.routes[0].distance / 1000).toFixed(2);
-      const durationMin = Math.round(res.data.routes[0].duration / 60);
+      const distKm = res.data.routes[0].distance / 1000; // total distance
+
+      const totalTimeHr = distKm / TRUCK_SPEED_KMH; // time in hours
+      const totalTimeMin = totalTimeHr * 60; // time in minutes
 
       const newDelivery = {
         id: Date.now(),
@@ -93,7 +101,8 @@ export default function MultiDeliveryTracker() {
         route: coords,
         progress: 0,
         distance: distKm,
-        eta: durationMin,
+        totalDistance: distKm,
+        eta: totalTimeMin,
         isComplete: false,
         status: "In Transit",
       };
@@ -104,7 +113,6 @@ export default function MultiDeliveryTracker() {
     }
   };
 
-  // Add delivery by address search
   const findAddress = async () => {
     if (!address) return alert("Enter address first");
     try {
@@ -125,12 +133,10 @@ export default function MultiDeliveryTracker() {
     }
   };
 
-  // Remove delivery
   const removeOrder = (id) => {
     setDeliveries((prev) => prev.filter((d) => d.id !== id));
   };
 
-  // Animate each delivery independently
   useEffect(() => {
     const timers = deliveries.map((delivery) => {
       if (delivery.route.length < 2 || delivery.isComplete) return null;
@@ -142,9 +148,26 @@ export default function MultiDeliveryTracker() {
             if (d.id === delivery.id) {
               if (i < d.route.length - 1) {
                 i++;
-                return { ...d, progress: i, driverPos: d.route[i] };
+
+                const progressRatio = i / d.route.length;
+                const remainingDistance = (d.totalDistance * (1 - progressRatio)).toFixed(2);
+                const remainingETA = ((remainingDistance / TRUCK_SPEED_KMH) * 60).toFixed(0); // minutes
+
+                return {
+                  ...d,
+                  progress: i,
+                  driverPos: d.route[i],
+                  distance: remainingDistance,
+                  eta: remainingETA,
+                };
               } else {
-                return { ...d, isComplete: true, status: "Delivered" };
+                return {
+                  ...d,
+                  isComplete: true,
+                  status: "Delivered",
+                  distance: 0,
+                  eta: 0,
+                };
               }
             }
             return d;
@@ -157,18 +180,17 @@ export default function MultiDeliveryTracker() {
   }, [deliveries]);
 
   return (
-    <div style={styles.card}>
+    <div className="leaflet-container" style={styles.card}>
       <style>{pulseStyle}</style>
 
-      <h2>🚚 Multi-Delivery Tracking (Chennai)</h2>
+      <h2 style={{ color: "#fff" }}>🚚 Multi-Delivery Tracking (Chennai)</h2>
 
-      {/* Address input */}
       <div style={{ display: "flex", gap: "8px", marginBottom: "10px" }}>
         <input
           type="text"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          placeholder="Enter delivery address in Chennai"
+          placeholder="Enter delivery address"
           style={styles.input}
         />
         <button onClick={findAddress} style={styles.button}>
@@ -176,30 +198,22 @@ export default function MultiDeliveryTracker() {
         </button>
       </div>
 
-      {/* Delivery list */}
       <ul style={styles.list}>
         {deliveries.map((d) => (
-          <li
-            key={d.id}
-            style={{
-              marginBottom: "8px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <span>
-              <strong>Order #{d.id}</strong> — {d.status} | 🚩 ETA: {d.eta} mins
-              | 📏 {d.distance} km {d.isComplete && " ✅"}
-            </span>
-            <button style={styles.deleteBtn} onClick={() => removeOrder(d.id)}>
+          <li key={d.id} style={{ marginBottom: "8px", color: "#fff" }}>
+            <strong>Order #{d.id}</strong> — {d.status} | 🚩 ETA:{" "}
+            {formatETA(d.eta)} | 📏 {d.distance} km{" "}
+            {d.isComplete && " ✅"}
+            <button
+              style={styles.deleteBtn}
+              onClick={() => removeOrder(d.id)}
+            >
               ❌
             </button>
           </li>
         ))}
       </ul>
 
-      {/* Map */}
       <div style={{ height: 500, marginTop: 12 }}>
         <MapContainer
           center={defaultDriverPos}
@@ -231,7 +245,6 @@ export default function MultiDeliveryTracker() {
         </MapContainer>
       </div>
 
-      {/* Confetti when any delivery completes */}
       {deliveries.some((d) => d.isComplete) && <Confetti />}
     </div>
   );
@@ -242,8 +255,7 @@ const styles = {
     border: "1px solid #ddd",
     borderRadius: "10px",
     padding: "16px",
-    backgroundColor: "#fafafa",
-    boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
+    backgroundColor: "#1e3c72",
   },
   input: {
     flex: 1,
@@ -273,5 +285,6 @@ const styles = {
     padding: "4px 8px",
     cursor: "pointer",
     fontSize: "0.9em",
+    marginLeft: "8px",
   },
 };
